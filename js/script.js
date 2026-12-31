@@ -1,66 +1,79 @@
-
-let inventory = [
-  { sku: "ITM-001", name: "Wireless Mouse", qty: 24, price: 19.99 },
-  { sku: "ITM-002", name: "Mechanical Keyboard", qty: 4, price: 65.00 }
-];
-
-// DOM Elements
 const form = document.getElementById("inventory-form");
 const tableBody = document.getElementById("inventory-body");
+const errorMessage = document.getElementById("error-message");
 const totalItemsEl = document.getElementById("total-items");
 const lowStockEl = document.getElementById("low-stock-count");
+const searchInput = document.getElementById("search-input");
 
-// Render Table & Stats
-function renderInventory() {
-  tableBody.innerHTML = "";
-
-  inventory.forEach((item, index) => {
-    const row = document.createElement("tr");
-    row.innerHTML = `
-      <td>${item.sku}</td>
-      <td>${item.name}</td>
-      <td>${item.qty}</td>
-      <td>$${item.price.toFixed(2)}</td>
-      <td>
-        <button onclick="deleteItem(${index})">Delete</button>
-        <!-- TODO: Add Edit / Restock buttons -->
-      </td>
-    `;
-    tableBody.appendChild(row);
-  });
-
-  updateStats();
-}
-
-// Update Summary Cards
+// Reusable function to recount Total Items and Low Stock
 function updateStats() {
-  totalItemsEl.textContent = inventory.length;
-  const lowStockCount = inventory.filter(item => item.qty < 5).length;
+  const rows = tableBody.querySelectorAll("tr");
+  totalItemsEl.textContent = rows.length;
+
+  let lowStockCount = 0;
+  for (let i = 0; i < rows.length; i++) {
+    const rowQty = parseInt(rows[i].children[2].textContent, 10);
+    if (rowQty < 5) {
+      lowStockCount++;
+    }
+  }
   lowStockEl.textContent = lowStockCount;
 }
 
-// Handle Form Submit
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
+// 1. Add Item with Duplicate SKU Validation
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  errorMessage.textContent = "";
 
-  const newItem = {
-    name: document.getElementById("item-name").value.trim(),
-    sku: document.getElementById("item-sku").value.trim(),
-    qty: parseInt(document.getElementById("item-qty").value, 10),
-    price: parseFloat(document.getElementById("item-price").value)
-  };
+  const sku = document.getElementById("item-sku").value.trim().toUpperCase();
+  const name = document.getElementById("item-name").value.trim();
+  const qty = parseInt(document.getElementById("item-qty").value, 10);
+  const price = parseFloat(document.getElementById("item-price").value);
 
-  // TODO: Add duplicate SKU validation before pushing
-  inventory.push(newItem);
+  // Check if SKU already exists
+  const rows = tableBody.querySelectorAll("tr");
+  for (let i = 0; i < rows.length; i++) {
+    const existingSku = rows[i].children[0].textContent.trim().toUpperCase();
+    if (existingSku === sku) {
+      errorMessage.textContent = "Error: An item with SKU " + sku + " already exists.";
+      return;
+    }
+  }
+
+  // Create and add the new row with a Delete button
+  const newRow = document.createElement("tr");
+  newRow.innerHTML =
+    "<td>" + sku + "</td>" +
+    "<td>" + name + "</td>" +
+    "<td>" + qty + "</td>" +
+    "<td>$" + price.toFixed(2) + "</td>" +
+    '<td><button class="delete-btn" onclick="deleteRow(this)">Delete</button></td>';
+
+  tableBody.appendChild(newRow);
+  updateStats();
   form.reset();
-  renderInventory();
 });
 
-// Basic Delete Placeholder
-function deleteItem(index) {
-  inventory.splice(index, 1);
-  renderInventory();
+// 2. Delete Item Function
+function deleteRow(button) {
+  const row = button.closest("tr");
+  row.remove();
+  updateStats();
 }
 
-// Initialize App
-renderInventory();
+// 3. Search Item Function
+searchInput.addEventListener("keyup", function () {
+  const searchText = searchInput.value.trim().toLowerCase();
+  const rows = tableBody.querySelectorAll("tr");
+
+  for (let i = 0; i < rows.length; i++) {
+    const skuText = rows[i].children[0].textContent.toLowerCase();
+    const nameText = rows[i].children[1].textContent.toLowerCase();
+
+    if (skuText.includes(searchText) || nameText.includes(searchText)) {
+      rows[i].style.display = "";
+    } else {
+      rows[i].style.display = "none";
+    }
+  }
+});
