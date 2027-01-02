@@ -147,7 +147,7 @@ th {
   font-weight: 600;
 }
 
-/* Dark Mode */
+/* Dark Mode */ 
 body.dark-mode {
   background-color: black;
   color: whitesmoke;
