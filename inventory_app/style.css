@@ -1,0 +1,195 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: whitesmoke;
+  color: darkslategray;
+  line-height: 1.5;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.navbar {
+  background-color: white;
+  padding: 16px 32px;
+  border-bottom: 1px solid lightgray;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.version-badge {
+  font-size: 14px;
+  color: slategray;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 32px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 24px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.card, .form-section, .table-section {
+  background-color: white;
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid lightgray;
+}
+
+.card p {
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+input, button {
+  padding: 10px;
+  border: 1px solid lightgray;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+button {
+  background-color: royalblue;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background-color: mediumblue;
+}
+
+#theme-toggle {
+  background-color: transparent;
+  color: darkslategray;
+  border: 1px solid lightgray;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+#theme-toggle:hover {
+  background-color: gainsboro;
+}
+
+.delete-btn {
+  background-color: crimson;
+  color: white;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  border-radius: 4px;
+}
+
+.delete-btn:hover {
+  background-color: firebrick;
+}
+
+.error-text {
+  color: crimson;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+#search-input {
+  width: 260px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid lightgray;
+}
+
+th {
+  color: slategray;
+  font-weight: 600;
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background-color: black;
+  color: whitesmoke;
+}
+
+body.dark-mode .navbar,
+body.dark-mode .card,
+body.dark-mode .form-section,
+body.dark-mode .table-section {
+  background-color: darkslategray;
+  border-color: dimgray;
+}
+
+body.dark-mode .version-badge,
+body.dark-mode th {
+  color: lightgray;
+}
+
+body.dark-mode th,
+body.dark-mode td {
+  border-bottom-color: dimgray;
+}
+
+body.dark-mode input {
+  background-color: slategray;
+  color: white;
+  border-color: dimgray;
+}
+
+body.dark-mode input::placeholder {
+  color: gainsboro;
+}
+
+body.dark-mode #theme-toggle {
+  color: whitesmoke;
+  border-color: dimgray;
+}
+
+body.dark-mode #theme-toggle:hover {
+  background-color: slategray;
+}
+
+body.dark-mode .error-text {
+  color: salmon;
+}
